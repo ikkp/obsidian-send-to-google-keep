@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="340" viewBox="0 0 1120 340" role="img" aria-labelledby="title description">
+  <title id="title">From Markdown to a Google Keep note</title>
+  <desc id="description">Saturday errands.md becomes Saturday errands. The two errands appear in the body and the YAML property stays in the vault.</desc>
+  <defs>
+    <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#424258"/></pattern>
+  </defs>
+  <rect width="1120" height="340" rx="20" fill="#171822"/>
+  <rect width="1120" height="340" rx="20" fill="url(#dots)" opacity=".55"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g fill="#c6bcff" font-weight="700" font-size="16" letter-spacing="2.5">
+      <text x="54" y="52">OBSIDIAN</text>
+      <text x="665" y="52" fill="#ffda76">GOOGLE KEEP</text>
+    </g>
+    <rect x="52" y="76" width="410" height="218" rx="14" fill="#252637" stroke="#52526b"/>
+    <path d="M53 134H461" stroke="#515268"/>
+    <path d="M80 94h14l8 8v15H80z M94 94v8h8" stroke="#b3a5ff" fill="none" stroke-width="2" stroke-linejoin="round"/>
+    <text x="118" y="113" font-weight="600" font-size="23" fill="#f3f1ff">Saturday errands.md</text>
+    <g font-family="Consolas, monospace" font-size="17" fill="#b5afd4">
+      <text x="80" y="159">---</text>
+      <text x="80" y="181">area: personal</text>
+      <text x="80" y="203">---</text>
+    </g>
+    <g fill="#f3f1ff" font-size="21">
+      <text x="80" y="236">Return library books</text>
+      <text x="80" y="267">Pick up the bike</text>
+    </g>
+    <path d="M501 184h119m-19-19 19 19-19 19" fill="none" stroke="#ffda76" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="660" y="76" width="408" height="218" rx="14" fill="#fff1bc"/>
+    <g fill="#312913">
+      <text x="691" y="139" font-size="28" font-weight="700">Saturday errands</text>
+      <text x="691" y="191" font-size="22">Return library books</text>
+      <text x="691" y="224" font-size="22">Pick up the bike</text>
+    </g>
+  </g>
+</svg>

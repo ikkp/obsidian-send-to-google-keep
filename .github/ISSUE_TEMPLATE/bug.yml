@@ -1,0 +1,39 @@
+name: Bug report
+description: Help reproduce a problem with a transfer or installation.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use a fictional note. Never include your email, vault path, transfer URL, token or private content.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Include the plugin, companion extension, Obsidian, browser and operating system.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did the problem occur?
+      options:
+        - Setup
+        - Automatic transfer
+        - Manual copy
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the Keep interface language if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: Did the Keep editor open, fill the title and body, or close?
+    validations:
+      required: true

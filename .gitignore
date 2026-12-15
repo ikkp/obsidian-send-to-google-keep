@@ -1,0 +1,18 @@
+# Local state and generated files
+data.json
+.obsidian/
+.env
+.env.*
+*.pem
+*.key
+*.crx
+*.zip
+*.log
+node_modules/
+dist/
+archive/
+releases/
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db

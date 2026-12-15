@@ -1,0 +1,17 @@
+name: Feature request
+description: Describe a workflow that could be easier.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Give a short example with fictional content.
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What would a good result look like?
+    validations:
+      required: true
