@@ -2,7 +2,7 @@
 
 Use [Issues](https://github.com/ikkp/obsidian-send-to-google-keep/issues/new/choose) to report bugs or suggest workflows. Reproduce the problem with a fictional note. Omit real vault files, account addresses, local transfer links and screenshots that show private notes.
 
-For suspected vulnerabilities, follow [the security reporting process](SECURITY.md). Please discuss changes before submitting code. The project is distributed with [all rights reserved](LICENSE).
+For suspected vulnerabilities, follow [the security reporting process](SECURITY.md). This project is distributed as [Freeware – All Rights Reserved](LICENSE). Bug reports and feature requests are welcome. Contact [ikkp](https://github.com/ikkp) for permission before modifying or redistributing the code.
 
 ## Repository layout
 

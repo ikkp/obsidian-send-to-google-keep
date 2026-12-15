@@ -46,8 +46,10 @@ See the [troubleshooting guide](docs/setup.md#troubleshooting) before retrying. 
 
 [Release history](CHANGELOG.md) · [Testing and reporting](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-## Author and rights
+## Author and license
 
 Created by [ikkp](https://github.com/ikkp). An independent project for Obsidian and Google Keep. Neither Obsidian nor Google sponsors or endorses it.
 
-Copyright © 2026 ikkp. [All rights reserved](LICENSE).
+**Freeware – All Rights Reserved.** You may install and use the software free of charge at home or at work. Modifying, redistributing or selling it requires prior permission from [ikkp](https://github.com/ikkp). To share it with a friend, send the [official download link](https://github.com/ikkp/obsidian-send-to-google-keep/releases/latest/download/send-to-keep.zip).
+
+Copyright © 2026 ikkp. [Read the full license](LICENSE).

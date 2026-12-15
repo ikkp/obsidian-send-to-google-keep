@@ -25,6 +25,8 @@ files = {
     "send-to-keep/manifest.json": "manifest.json",
     "README.md": "docs/setup.md",
     "LICENSE": "LICENSE",
+    "send-to-keep/LICENSE": "LICENSE",
+    "keep-chrome/LICENSE": "LICENSE",
 }
 for name in ("manifest.json", "worker.js", "bridge.js", "keep.js"):
     files["keep-chrome/" + name] = "keep-chrome/" + name

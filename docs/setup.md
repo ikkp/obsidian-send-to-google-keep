@@ -10,8 +10,8 @@ Download **send-to-keep.zip** from the [latest GitHub release](https://github.co
 
 | Folder | Component | Version |
 | --- | --- | --- |
-| `send-to-keep` | Obsidian desktop plugin | 1.2.3 |
-| `keep-chrome` | Chrome extension for automatic entry | 1.2.3 |
+| `send-to-keep` | Obsidian desktop plugin | 1.2.4 |
+| `keep-chrome` | Chrome extension for automatic entry | 1.2.4 |
 
 The ZIP is ready to extract. It contains no account settings, signing keys or installer. Both components run from their supplied files. You do not need Node.js, Python or a build step.
 
@@ -32,11 +32,12 @@ If your organization restricts local extensions, ask your administrator about ap
 ### 2. Set up Obsidian
 
 1. Find the folder of the vault that will send notes. In its configuration folder, open or create the `plugins` directory. The default path is `.obsidian/plugins`. Show hidden files if necessary.
-2. Copy the entire **send-to-keep** folder into that directory. The two files should end up at these paths.
+2. Copy the entire **send-to-keep** folder into that directory. Check that the folder contains the following files.
 
    ```text
    <vault>/.obsidian/plugins/send-to-keep/main.js
    <vault>/.obsidian/plugins/send-to-keep/manifest.json
+   <vault>/.obsidian/plugins/send-to-keep/LICENSE
    ```
 
 3. Restart Obsidian. In **Settings → Community plugins**, enable community plugins if you trust the code, then enable **Send to Google Keep**.
@@ -77,8 +78,14 @@ The Chrome extension runs a content script on the local transfer path and uses t
 
 ## Update, move or remove
 
-- **Update** the Obsidian plugin by disabling it, replacing only `main.js` and `manifest.json`, then enabling it again. Keep your local `data.json`. For Chrome, replace the files in the loaded folder and click **Reload** on the extension card.
+- **Update** the Obsidian plugin by disabling it, replacing `main.js`, `manifest.json` and the bundled `LICENSE` file when present, then enabling it again. Keep your local `data.json`. For Chrome, replace the files in the loaded folder and click **Reload** on the extension card.
 - **Move** the extension by using **Load unpacked** on the new folder. Verify the new path and remove the old registration before sending a note. Leave only one copy enabled.
 - **Remove** the extension through `chrome://extensions`. Disable and uninstall the plugin in Obsidian under **Settings → Community plugins**. Removing the integration leaves your existing Keep notes and Markdown files in place.
 
 See [Chrome’s guide to loading an unpacked extension](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) for the browser controls.
+
+## License and sharing
+
+**Freeware – All Rights Reserved.** You may install and use the software free of charge at home or at work. Modifying, redistributing or selling it requires prior permission from [ikkp](https://github.com/ikkp). To share it with a friend, send the [official download link](https://github.com/ikkp/obsidian-send-to-google-keep/releases/latest/download/send-to-keep.zip).
+
+The full terms are included in the LICENSE file in the ZIP and both component folders. [Read the license online](https://github.com/ikkp/obsidian-send-to-google-keep/blob/1.2.4/LICENSE).

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.4](https://github.com/ikkp/obsidian-send-to-google-keep/releases/tag/1.2.4) · 2026-12-15
+
+- Grant explicit permission to install and use the unmodified plugin and companion extension free of charge. Modification, redistribution and sale require the author’s prior permission.
+- Include the [license](LICENSE) in each component and the full download.
+- Preserve the existing transfer behavior, settings and browser permissions.
+
 ## [1.2.3](https://github.com/ikkp/obsidian-send-to-google-keep/releases/tag/1.2.3) · 2026-12-15
 
 First public release. The Obsidian plugin and Chrome extension now share a version number.

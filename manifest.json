@@ -1,7 +1,7 @@
 {
   "id": "send-to-keep",
   "name": "Send to Google Keep",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "minAppVersion": "1.4.0",
   "description": "Send a Markdown note to Google Keep with the filename as its title. Choose the destination account per vault.",
   "author": "ikkp",
