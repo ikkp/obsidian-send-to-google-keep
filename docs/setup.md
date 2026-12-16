@@ -10,10 +10,12 @@ Download **send-to-keep.zip** from the [latest GitHub release](https://github.co
 
 | Folder | Component | Version |
 | --- | --- | --- |
-| `send-to-keep` | Obsidian desktop plugin | 1.2.4 |
-| `keep-chrome` | Chrome extension for automatic entry | 1.2.4 |
+| `send-to-keep` | Obsidian desktop plugin | 1.2.5 |
+| `keep-chrome` | Chrome extension for automatic entry | 1.2.5 |
 
 The ZIP is ready to extract. It contains no account settings, signing keys or installer. Both components run from their supplied files. You do not need Node.js, Python or a build step.
+
+Already installed the plugin from **Community plugins**? Set up Chrome in step 1 and skip step 2. To check the origin of the ZIP before extracting it, follow [Verify a download](https://github.com/ikkp/obsidian-send-to-google-keep/blob/1.2.5/SECURITY.md#verify-a-download).
 
 ## Install on a new computer
 
@@ -88,4 +90,4 @@ See [Chrome’s guide to loading an unpacked extension](https://developer.chrome
 
 **Freeware – All Rights Reserved.** You may install and use the software free of charge at home or at work. Modifying, redistributing or selling it requires prior permission from [ikkp](https://github.com/ikkp). To share it with a friend, send the [official download link](https://github.com/ikkp/obsidian-send-to-google-keep/releases/latest/download/send-to-keep.zip).
 
-The full terms are included in the LICENSE file in the ZIP and both component folders. [Read the license online](https://github.com/ikkp/obsidian-send-to-google-keep/blob/1.2.4/LICENSE).
+The full terms are included in the LICENSE file in the ZIP and both component folders. [Read the license online](https://github.com/ikkp/obsidian-send-to-google-keep/blob/1.2.5/LICENSE).

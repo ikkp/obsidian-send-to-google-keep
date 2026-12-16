@@ -31,7 +31,8 @@ Set `KEEP_TEST_CHROMIUM` to a compatible Chromium executable to use an existing 
 
 ## Release checklist
 
-1. Set matching semantic versions in both manifests. Add the supported Obsidian version to `versions.json` and update the changelog and guide.
-2. Run the tests and `python scripts/package.py`. Check the generated ZIP contents.
-3. Tag the release with the exact plugin version, without a leading `v`. Attach `main.js`, `manifest.json`, `send-to-keep.zip` and `SHA256SUMS.txt` from `dist/`.
-4. Verify the public download links and checksums from a fresh download. Keep the release assets separate from local vault configuration.
+1. Set matching versions in both manifests, add the supported Obsidian version to `versions.json` and update the setup guide. Start the newest changelog entry with a linked version in brackets. Its body becomes the release notes, so use absolute URLs.
+2. Run the tests above, then `python scripts/package.py` and `python scripts/release.py`. Check the generated ZIP and review `release.md`.
+3. Push the reviewed commit to `main`. Wait for **Check and release** to pass. Pull requests, branch pushes and manual runs can only test the package.
+4. Push a new tag matching the manifest version exactly, without a leading `v`, at the current tip of `main`. The workflow runs the tests again, attests each file and compares the draft downloads with the staged files before publication.
+5. Check the [release](https://github.com/ikkp/obsidian-send-to-google-keep/releases/latest), [verify provenance](SECURITY.md#verify-a-download) and inspect the Obsidian directory scorecard. If a run stops at a draft, inspect it before retrying. Never move an existing release tag.

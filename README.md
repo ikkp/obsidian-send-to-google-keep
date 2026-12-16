@@ -21,6 +21,8 @@ Each transfer creates a separate copy. Editing or deleting either note leaves th
 
 **Requirements** · Obsidian Desktop 1.4 or newer, a Google account with Keep access, and an internet connection. Automatic entry also requires Chrome 106 or newer as the default browser. The desktop workflow has been tested on Windows.
 
+If you installed the plugin through **Community plugins**, follow steps 1 and 2 for automatic entry, then skip to step 4. Obsidian installs only the desktop plugin.
+
 1. Download [**send-to-keep.zip**](https://github.com/ikkp/obsidian-send-to-google-keep/releases/latest/download/send-to-keep.zip) and extract it to a permanent folder. It contains both components and the setup guide.
 2. In Chrome, sign in to [Google Keep](https://keep.google.com/). Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select the extracted `keep-chrome` folder. Keep this folder in place.
 3. Copy the extracted `send-to-keep` folder into your vault’s `.obsidian/plugins/` directory. Restart Obsidian and enable **Send to Google Keep** under **Settings → Community plugins**. Skip this step if you already installed the desktop plugin.
@@ -30,6 +32,10 @@ Each transfer creates a separate copy. Editing or deleting either note leaves th
 Leave the new Keep tab active for a few seconds. The extension verifies the account shown in the page header and checks the title and body before closing the editor. The tab stays open so you can verify the saved card. If the editor stays open, check the draft before sending again to avoid duplicates.
 
 **Prefer manual entry?** Skip the extension. The local transfer page offers **Copy and open Keep**. Verify the account yourself and paste the title and body together into a new note.
+
+## Verify a download
+
+Starting with 1.2.5, each release file includes a signed GitHub record linking it to the source commit and release workflow. [Check a download](SECURITY.md#verify-a-download) with the GitHub CLI.
 
 ## Privacy and permissions
 

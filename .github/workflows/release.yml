@@ -1,0 +1,109 @@
+name: Check and release
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      staged: ${{ steps.stage.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Test plugin
+        run: node tests/obsidian.cjs
+      - name: Test browser integration with simulated pages
+        if: hashFiles('tests/browser.py') != ''
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+          python tests/browser.py
+      - name: Package and validate release
+        run: |
+          python scripts/package.py
+          python scripts/release.py
+          (cd dist && sha256sum --strict --check SHA256SUMS.txt)
+      - name: Stage tested files for publication
+        id: stage
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ github.run_attempt }}
+          path: |
+            dist/
+            release.md
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: check
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency: publish-stable
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      actions: read
+    env:
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Require a new version at the current main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          latest=$(gh api "repos/$GH_REPO/releases" --jq '[.[] | select(.draft == false and .prerelease == false) | .tag_name][0] // ""')
+          if [[ -n "$latest" ]]; then
+            test "$TAG" != "$latest"
+            test "$(printf '%s\n' "$latest" "$TAG" | sort -V | tail -1)" = "$TAG"
+          fi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.check.outputs.staged }}
+          merge-multiple: true
+      - name: Check staged bytes
+        run: (cd dist && sha256sum --strict --check SHA256SUMS.txt)
+      - name: Attest the release files
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: 'dist/*'
+          create-storage-record: false
+      - name: Verify provenance, then publish the verified draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for file in dist/*; do
+            for delay in 2 5 10 20 30; do
+              if gh attestation verify "$file" --repo "$GH_REPO" --source-ref "$GITHUB_REF" \
+                --source-digest "$GITHUB_SHA" --signer-workflow "$GH_REPO/.github/workflows/release.yml"; then
+                break
+              fi
+              if [[ "$delay" == 30 ]]; then exit 1; fi
+              sleep "$delay"
+            done
+          done
+          title="$(jq -r '.name' dist/manifest.json) $TAG"
+          gh release create "$TAG" --draft --verify-tag --title "$title" --notes-file release.md dist/*
+          gh release download "$TAG" --dir downloaded
+          diff -qr dist downloaded
+          gh release edit "$TAG" --draft=false --latest
