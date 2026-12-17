@@ -2,7 +2,9 @@
 
 Send a Markdown note from Obsidian Desktop to Google Keep. Right-click a file, choose **Send to Google Keep**, and the filename becomes the title of a new Keep note.
 
-[**Get the latest release**](https://github.com/ikkp/obsidian-send-to-google-keep/releases/latest) · [Setup guide](docs/setup.md) · [Privacy](#privacy-and-permissions) · [Report an issue](https://github.com/ikkp/obsidian-send-to-google-keep/issues/new/choose)
+[**Get the latest release**](https://github.com/ikkp/obsidian-send-to-google-keep/releases/latest) · [Setup guide](docs/setup.md) · [Privacy](#privacy-and-permissions)
+
+[Star on GitHub](https://github.com/ikkp/obsidian-send-to-google-keep) · [Report a bug](https://github.com/ikkp/obsidian-send-to-google-keep/issues/new?template=bug.yml) · [Share feedback](https://github.com/ikkp/obsidian-send-to-google-keep/issues/new?title=%5BFeedback%5D%20)
 
 ![Example transfer. The filename Saturday errands.md becomes the title Saturday errands in Keep. The two lines of text are copied and the YAML properties stay in the vault.](./docs/transfer.svg)
 

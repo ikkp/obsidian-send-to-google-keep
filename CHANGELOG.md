@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.6](https://github.com/ikkp/obsidian-send-to-google-keep/releases/tag/1.2.6)
+
+Plugin settings now include GitHub links to star the project, report bugs and share feedback.
+
 ## [1.2.5](https://github.com/ikkp/obsidian-send-to-google-keep/releases/tag/1.2.5) · 2026-12-16
 
 This release improves how downloads are built and verified. Note transfer, settings, browser permissions and the Freeware license are unchanged.

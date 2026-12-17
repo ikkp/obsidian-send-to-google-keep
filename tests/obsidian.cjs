@@ -4,7 +4,7 @@ const events = {};
 let command, url, last, clicked;
 class Plugin {
   loadData() {return {account:'Test@Example.com'};}
-  addSettingTab() {}
+  addSettingTab(tab) {this.tab=tab;}
   addCommand(c) {command=c;}
   registerEvent() {}
 }
@@ -13,7 +13,7 @@ class TFile {
 }
 const oldLoad = Module._load;
 Module._load = function (id, ...args) {
-  if (id === 'obsidian') return {Plugin, TFile, PluginSettingTab:class {}, MarkdownView:class {},
+  if (id === 'obsidian') return {Plugin, TFile, Setting:class {setName(){return this;} setDesc(){return this;} addText(){return this;} addButton(){return this;} addToggle(){return this;}}, PluginSettingTab:class {}, MarkdownView:class {},
     Notice:class {constructor(value){ last=value; console.log(value); }}};
   if (id === 'electron') return {shell:{async openExternal(value){url=value;if(process.argv[2]==='browser') console.log(value);}}};
   return oldLoad.call(this,id,...args);
@@ -32,6 +32,22 @@ const menu = {addItem(build){build({
 });}};
 (async () => {
   await plugin.onload();
+  const anchors = [];
+  plugin.tab.containerEl = {
+    empty() { anchors.length = 0; },
+    createSpan() {},
+    createEl(tag, props) {
+      if (tag === 'a') anchors.push(props.href);
+      return this;
+    }
+  };
+  plugin.tab.display();
+  plugin.tab.display();
+  assert.deepEqual(anchors, [
+    "https://github.com/ikkp/obsidian-send-to-google-keep",
+    "https://github.com/ikkp/obsidian-send-to-google-keep/issues/new?template=bug.yml",
+    "https://github.com/ikkp/obsidian-send-to-google-keep/issues/new?title=%5BFeedback%5D%20"
+]);
   assert.equal(command.name,'Send to Google Keep');
   events['file-menu'](menu,new TFile('pdf'));
   events['file-menu'](menu,{});

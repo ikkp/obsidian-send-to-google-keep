@@ -172,6 +172,21 @@ function transfer(note, done) {
   return () => finish();
 }
 
+function showFeedback(container) {
+  const links = container.createEl('p');
+  const repo = 'https://github.com/ikkp/obsidian-send-to-google-keep';
+  for (const [label, path] of [
+    ['Star on GitHub', ''],
+    ['Report a bug', '/issues/new?template=bug.yml'],
+    ['Share feedback', '/issues/new?title=%5BFeedback%5D%20']
+  ]) {
+    if (path) links.createSpan({text: ' · '});
+    links.createEl('a', {text: label, href: repo + path,
+      cls: 'external-link', attr: {target: '_blank', rel: 'noopener noreferrer'}});
+  }
+  container.createEl('small', {text: 'GitHub reports and feedback are public. Leave out personal information and note content.'});
+}
+
 class KeepSettings extends PluginSettingTab {
   constructor(app, plugin) { super(app, plugin); this.plugin = plugin; }
   display() {
@@ -190,6 +205,7 @@ class KeepSettings extends PluginSettingTab {
       .setDesc('Include the metadata at the top of the Markdown file in the Keep note.')
       .addToggle(t => t.setValue(plugin.settings.properties).onChange(properties => plugin.updateSettings({properties})));
     containerEl.createEl('p', {text:'For automatic transfers, open chrome://extensions in Chrome, enable Developer mode, select Load unpacked and choose the keep-chrome folder. You can also copy and paste manually.'});
+    showFeedback(containerEl);
   }
 }
 
